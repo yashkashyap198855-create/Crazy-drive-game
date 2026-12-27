@@ -1,168 +1,79 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Yash Gaming World - City Drive 3D</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080817">
+<title>Yash Gaming World</title>
 <style>
-  * { box-sizing: border-box; }
-  html, body { margin:0; width:100%; height:100%; overflow:hidden; background:#080d18; font-family:Arial,sans-serif; color:white; }
-  #game { display:block; width:100%; height:100%; touch-action:none; }
-  #hud { position:fixed; inset:0; pointer-events:none; }
-  .top { position:absolute; top:12px; left:12px; right:12px; display:flex; justify-content:space-between; gap:8px; align-items:flex-start; }
-  .panel { background:rgba(5,12,25,.78); border:1px solid rgba(60,230,255,.45); border-radius:12px; padding:9px 12px; box-shadow:0 0 16px rgba(0,220,255,.12); }
-  #title { font-weight:800; color:#5cecff; letter-spacing:.5px; }
-  #speed { font-size:20px; font-weight:800; }
-  #message { position:absolute; top:64px; left:50%; transform:translateX(-50%); text-align:center; white-space:nowrap; font-size:12px; color:#d9faff; }
-  #controls { position:absolute; bottom:18px; left:0; right:0; display:flex; justify-content:space-between; padding:0 18px; pointer-events:auto; }
-  .cluster { display:flex; gap:12px; align-items:flex-end; }
-  .control { width:66px; height:66px; border-radius:18px; border:2px solid rgba(91,235,255,.8); color:white; background:rgba(7,20,38,.78); font-size:25px; font-weight:bold; touch-action:none; box-shadow:0 0 14px rgba(0,220,255,.2); }
-  .control:active { background:#087d91; transform:scale(.96); }
-  #pedals { display:flex; flex-direction:column; gap:9px; }
-  #pedals .control { width:72px; height:58px; font-size:15px; }
-  #start { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:linear-gradient(135deg,rgba(3,8,18,.88),rgba(7,25,43,.78)); pointer-events:auto; }
-  #startCard { text-align:center; padding:25px; width:min(88%,360px); border:1px solid #39dff5; border-radius:20px; background:rgba(5,14,29,.94); box-shadow:0 0 30px rgba(0,220,255,.22); }
-  #startCard h1 { margin:0 0 8px; color:#55eaff; font-size:27px; }
-  #startCard p { color:#d3e7f4; line-height:1.45; font-size:14px; }
-  #play { border:0; border-radius:12px; padding:13px 28px; background:linear-gradient(90deg,#00bcd4,#3d73ff); color:white; font-size:17px; font-weight:bold; }
-  #restart { position:absolute; right:12px; top:65px; pointer-events:auto; border:1px solid #5cecff; background:rgba(5,12,25,.8); color:white; border-radius:9px; padding:8px 11px; }
-  @media (min-width:800px) { .control { width:76px;height:76px; } }
+:root{--bg:#080817;--panel:#11132b;--cyan:#00f5ff;--pink:#ff2bd6;--text:#f4f7ff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(circle at top,#17143b 0,#080817 55%);color:var(--text);font-family:Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#080817eF;border-bottom:1px solid #00f5ff55;display:flex;justify-content:space-between;align-items:center;padding:16px 7%;gap:12px;flex-wrap:wrap}
+.logo{font-size:1.25rem;font-weight:900;color:var(--cyan);text-shadow:0 0 12px var(--cyan)}
+nav a{color:#fff;text-decoration:none;margin:0 9px;font-size:.95rem}nav a:hover{color:var(--cyan)}
+.hero{text-align:center;padding:85px 18px 70px}
+.tag{color:var(--pink);letter-spacing:4px;font-weight:bold}
+h1{font-size:clamp(2.3rem,7vw,4.7rem);margin:15px 0;text-shadow:0 0 18px #00f5ff88}
+h1 span{color:var(--cyan)}.hero p{color:#c4c8e5;max-width:650px;margin:0 auto 28px;line-height:1.7}
+.btn{display:inline-block;border:0;border-radius:999px;padding:14px 25px;background:linear-gradient(90deg,var(--cyan),#7866ff);color:#050514;font-weight:900;text-decoration:none;cursor:pointer;box-shadow:0 0 20px #00f5ff66}
+section{padding:55px 7%;max-width:1100px;margin:auto}
+h2{text-align:center;font-size:2rem;color:var(--cyan);text-shadow:0 0 12px #00f5ff55}
+.card{background:linear-gradient(145deg,#151735,#0c0d20);border:1px solid #00f5ff55;border-radius:20px;padding:24px;box-shadow:0 0 25px #00f5ff12}
+.game-wrap{max-width:850px;margin:auto}.game-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#cbd2ff;margin-bottom:10px}
+canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#111;border:2px solid var(--cyan);border-radius:14px;box-shadow:0 0 25px #00f5ff44;touch-action:none}
+.controls{display:flex;justify-content:center;gap:14px;margin-top:14px}.controls button{width:76px;height:54px;border-radius:14px;border:1px solid var(--cyan);background:#10142d;color:white;font-size:1.4rem}
+.small{color:#aeb5d8;text-align:center;font-size:.9rem;line-height:1.6}
+form{display:grid;gap:12px;max-width:500px;margin:auto}input,textarea{width:100%;padding:13px;border-radius:10px;border:1px solid #454a78;background:#090b1d;color:white;font:inherit}textarea{min-height:110px}
+footer{text-align:center;padding:28px;color:#9ba3c8;border-top:1px solid #00f5ff33}
+@media(max-width:520px){header{justify-content:center}nav a{margin:0 6px;font-size:.85rem}.hero{padding-top:60px}}
 </style>
 </head>
 <body>
-<canvas id="game"></canvas>
-<div id="hud">
-  <div class="top">
-    <div class="panel"><div id="title">YASH GAMING WORLD</div><small>CITY DRIVE 3D</small></div>
-    <div class="panel">SPEED<br><span id="speed">0</span> km/h</div>
-  </div>
-  <div id="message">Use ◀ ▶ to steer · ▲ accelerate · ▼ brake</div>
-  <button id="restart">Restart ↻</button>
-  <div id="controls">
-    <div class="cluster">
-      <button class="control" id="left">◀</button>
-      <button class="control" id="right">▶</button>
-    </div>
-    <div id="pedals">
-      <button class="control" id="accelerate">▲ GO</button>
-      <button class="control" id="brake">▼ BRAKE</button>
-    </div>
-  </div>
-</div>
-<div id="start">
-  <div id="startCard">
-    <h1> CITY DRIVE 3D </h1>
-    <p>Explore the neon city, drive around buildings and avoid traffic. This is a starter version of your open-city driving game.</p>
-    <button id="play">PLAY NOW</button>
-  </div>
-</div>
-<script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-
-const canvas = document.querySelector('#game');
-const renderer = new THREE.WebGLRenderer({canvas, antialias:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-renderer.setSize(innerWidth, innerHeight);
-renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-
-const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x91c9e8);
-scene.fog = new THREE.Fog(0x91c9e8, 75, 230);
-
-const camera = new THREE.PerspectiveCamera(65, innerWidth/innerHeight, .1, 500);
-camera.position.set(0, 7, 13);
-
-scene.add(new THREE.HemisphereLight(0xc8eaff, 0x526044, 2));
-const sun = new THREE.DirectionalLight(0xffffff, 2.1);
-sun.position.set(-35, 60, 25); sun.castShadow = true; scene.add(sun);
-
-const ground = new THREE.Mesh(new THREE.PlaneGeometry(500,500), new THREE.MeshStandardMaterial({color:0x4a7656}));
-ground.rotation.x=-Math.PI/2; ground.position.y=-.08; ground.receiveShadow=true; scene.add(ground);
-
-const roadMat = new THREE.MeshStandardMaterial({color:0x252b35, roughness:.9});
-const lineMat = new THREE.MeshStandardMaterial({color:0xf4e7a0});
-function road(x,z,w,d) {
- const m=new THREE.Mesh(new THREE.BoxGeometry(w,.08,d),roadMat); m.position.set(x,0,z); m.receiveShadow=true; scene.add(m);
+<header><div class="logo">⚡ YASH GAMING WORLD</div><nav><a href="#home">Home</a><a href="#game">Play</a><a href="#about">About</a><a href="#contact">Contact</a></nav></header>
+<main>
+<section class="hero" id="home"><div class="tag">WELCOME TO THE NEXT LEVEL</div><h1>YASH <span>GAMING</span> WORLD</h1><p>गेमिंग की दुनिया में आपका स्वागत है! अपना पसंदीदा गेम खेलें और मज़े करें।</p><a class="btn" href="#game">PLAY NOW</a></section>
+<section id="game"><h2>🚗 City Drive 3D</h2><div class="game-wrap card"><div class="game-top"><span>Score: <b id="score">0</b></span><span id="status">गेम शुरू करने के लिए Start दबाएँ</span></div><canvas id="gameCanvas" width="900" height="506" aria-label="City driving game"></canvas><div style="text-align:center;margin-top:15px"><button class="btn" id="startBtn">START GAME</button></div><div class="controls"><button id="leftBtn" aria-label="Left">◀</button><button id="rightBtn" aria-label="Right">▶</button></div><p class="small">मोबाइल: नीचे के ◀ ▶ बटन दबाएँ। कंप्यूटर: ← → एरो कीज़ इस्तेमाल करें। दूसरी गाड़ियों से बचें!</p></div></section>
+<section id="about"><h2>About Us</h2><div class="card"><p>Yash Gaming World एक गेमिंग वेबसाइट है जहाँ आप ब्राउज़र में छोटे और मज़ेदार गेम खेल सकते हैं। यह वेबसाइट मोबाइल और कंप्यूटर दोनों पर इस्तेमाल करने के लिए बनाई गई है।</p></div></section>
+<section id="contact"><h2>Contact</h2><div class="card"><form id="contactForm"><input id="name" placeholder="आपका नाम" required><input id="email" type="email" placeholder="ईमेल" required><textarea id="message" placeholder="अपना संदेश लिखें..." required></textarea><button class="btn" type="submit">SEND MESSAGE</button></form><p class="small" id="formMsg">यह डेमो फॉर्म है; संदेश अभी सर्वर पर नहीं भेजे जाते।</p></div></section>
+</main><footer>© 2026 Yash Gaming World. Made for fun.</footer>
+<script>
+const canvas=document.getElementById('gameCanvas'),ctx=canvas.getContext('2d');
+const scoreEl=document.getElementById('score'),statusEl=document.getElementById('status');
+let running=false,score=0,playerX=450,traffic=[],last=0,spawn=0,speed=5;
+function road(){
+ ctx.fillStyle='#18251e';ctx.fillRect(0,0,900,506);
+ // distant skyline
+ for(let i=0;i<12;i++){let x=i*82;ctx.fillStyle=i%2?'#27304a':'#202943';ctx.fillRect(x,100+(i%3)*18,55,160);ctx.fillStyle='#f8d66d';for(let j=0;j<4;j++)ctx.fillRect(x+10+j*10,118,4,7)}
+ ctx.fillStyle='#3a3d48';ctx.beginPath();ctx.moveTo(250,170);ctx.lineTo(650,170);ctx.lineTo(890,506);ctx.lineTo(10,506);ctx.closePath();ctx.fill();
+ ctx.strokeStyle='#f8f0c5';ctx.lineWidth=7;ctx.setLineDash([35,28]);ctx.lineDashOffset=-(score*0.8);ctx.beginPath();ctx.moveTo(450,170);ctx.lineTo(450,506);ctx.stroke();ctx.setLineDash([]);
+ ctx.strokeStyle='#d7d7d7';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(270,170);ctx.lineTo(35,506);ctx.moveTo(630,170);ctx.lineTo(865,506);ctx.stroke();
 }
-road(0,0,18,500); road(0,0,500,18);
-for(let i=-240;i<=240;i+=12){
- let a=new THREE.Mesh(new THREE.BoxGeometry(.18,.03,5),lineMat); a.position.set(0,.06,i); scene.add(a);
- let b=new THREE.Mesh(new THREE.BoxGeometry(5,.03,.18),lineMat); b.position.set(i,.06,0); scene.add(b);
+function car(x,y,color,scale=1){
+ ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);
+ ctx.fillStyle='#080910';ctx.fillRect(-25,-5,9,24);ctx.fillRect(16,-5,9,24);ctx.fillRect(-25,43,9,24);ctx.fillRect(16,43,9,24);
+ ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(-22,-10,44,78,9);ctx.fill();
+ ctx.fillStyle='#b8eaff';ctx.beginPath();ctx.roundRect(-15,2,30,22,5);ctx.fill();
+ ctx.fillStyle='#ffe88a';ctx.fillRect(-17,55,8,5);ctx.fillRect(9,55,8,5);
+ ctx.restore();
 }
-const buildingMats=[0x8294a7,0x9a8da8,0x718b91,0xb09a7a,0x65788f,0x8e9b79].map(c=>new THREE.MeshStandardMaterial({color:c,roughness:.85}));
-for(let x=-90;x<=90;x+=30) for(let z=-90;z<=90;z+=30){
- if(Math.abs(x)<18 || Math.abs(z)<18) continue;
- const h=10+Math.random()*30, w=10+Math.random()*8, d=10+Math.random()*8;
- const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),buildingMats[Math.floor(Math.random()*buildingMats.length)]);
- b.position.set(x,h/2,z); b.castShadow=true; b.receiveShadow=true; scene.add(b);
- // bright window bands
- for(let y=4;y<h-2;y+=5){
-   const win=new THREE.Mesh(new THREE.BoxGeometry(w+.03,.35,.08),new THREE.MeshStandardMaterial({color:0x9beaff,emissive:0x245a70}));
-   win.position.set(x,y,z+d/2+.05); scene.add(win);
- }
+function draw(){
+ road();traffic.forEach(t=>car(t.x,t.y,'#ff477e',t.s));
+ car(playerX,390,'#00eaff',1.05);
+ if(!running){ctx.fillStyle='#0009';ctx.fillRect(0,0,900,506);ctx.fillStyle='white';ctx.textAlign='center';ctx.font='bold 34px Arial';ctx.fillText('CITY DRIVE',450,240);ctx.font='20px Arial';ctx.fillText('START दबाकर खेलें',450,278)}
 }
-function makeCar(color=0xff3b55){
- const car=new THREE.Group();
- const body=new THREE.Mesh(new THREE.BoxGeometry(2.1,.65,4),new THREE.MeshStandardMaterial({color,metalness:.25,roughness:.35}));
- body.position.y=.85; body.castShadow=true; car.add(body);
- const cabin=new THREE.Mesh(new THREE.BoxGeometry(1.55,.8,1.8),new THREE.MeshStandardMaterial({color:0x14283a,metalness:.3,roughness:.2}));
- cabin.position.set(0,1.48,-.25); cabin.castShadow=true; car.add(cabin);
- const wheelMat=new THREE.MeshStandardMaterial({color:0x101318});
- for(const x of [-1.08,1.08]) for(const z of [-1.25,1.25]){
-  const wheel=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.25,16),wheelMat);
-  wheel.rotation.z=Math.PI/2; wheel.position.set(x,.48,z); car.add(wheel);
- }
- const lampMat=new THREE.MeshStandardMaterial({color:0xfff2b0,emissive:0x665522});
- for(const x of [-.7,.7]){const l=new THREE.Mesh(new THREE.BoxGeometry(.38,.2,.08),lampMat);l.position.set(x,.9,-2.03);car.add(l);}
- return car;
+function loop(ts){if(!running)return;let dt=Math.min((ts-last)/16.67||1,2);last=ts;score+=dt;scoreEl.textContent=Math.floor(score/5);
+ spawn+=dt;if(spawn>48){spawn=0;let lanes=[350,450,550];traffic.push({x:lanes[Math.floor(Math.random()*3)],y:155,s:.72+Math.random()*.18})}
+ traffic.forEach(t=>t.y+=speed*dt);traffic=traffic.filter(t=>t.y<560);
+ for(const t of traffic){if(Math.abs(t.x-playerX)<43&&t.y>340&&t.y<455){running=false;statusEl.textContent='टक्कर! फिर से खेलने के लिए Start दबाएँ';break}}
+ if(running){draw();requestAnimationFrame(loop)}else draw();
 }
-const player=makeCar(); player.position.set(0,0,5); scene.add(player);
-const traffic=[];
-for(let i=0;i<7;i++){
- const c=makeCar([0x28a9ff,0xffc247,0x9d70ff,0xeeeeee][i%4]);
- c.scale.setScalar(.82); c.position.set((i%2? -4.5:4.5),0,-25-i*27); scene.add(c);
- traffic.push(c);
-}
-const state={speed:0,steer:0,gas:false,brake:false,left:false,right:false,started:false};
-function hold(id,key){
- const el=document.getElementById(id);
- const on=e=>{e.preventDefault();state[key]=true;};
- const off=e=>{e.preventDefault();state[key]=false;};
- el.addEventListener('pointerdown',on); window.addEventListener('pointerup',off); el.addEventListener('pointerleave',off);
-}
-hold('accelerate','gas'); hold('brake','brake'); hold('left','left'); hold('right','right');
-function reset(){state.speed=0;player.position.set(0,0,5);player.rotation.y=0;traffic.forEach((c,i)=>c.position.set(i%2?-4.5:4.5,0,-25-i*27));}
-document.querySelector('#restart').onclick=reset;
-document.querySelector('#play').onclick=()=>{state.started=true;document.querySelector('#start').style.display='none';};
-function animate(){
- requestAnimationFrame(animate);
- if(state.started){
-  if(state.gas) state.speed=Math.min(state.speed+.12,1.9);
-  else state.speed=Math.max(0,state.speed-.025);
-  if(state.brake) state.speed=Math.max(0,state.speed-.18);
-  const steer=(state.left?1:0)-(state.right?1:0);
-  player.rotation.y += steer*.035*(.4+state.speed);
-  player.position.x += Math.sin(player.rotation.y)*state.speed*.72;
-  player.position.z -= Math.cos(player.rotation.y)*state.speed;
-  player.position.x=THREE.MathUtils.clamp(player.position.x,-7,7);
-  if(player.position.z < -220) player.position.z=80;
-  traffic.forEach((c,i)=>{
-    c.position.z += .13 + state.speed*.45;
-    if(c.position.z>player.position.z+25) c.position.z=player.position.z-180-i*10;
-    if(Math.abs(c.position.x-player.position.x)<1.8 && Math.abs(c.position.z-player.position.z)<3.2){
-      state.speed*=.35;
-    }
-  });
-  document.querySelector('#speed').textContent=Math.round(state.speed*85);
- }
- const desired=new THREE.Vector3(player.position.x,player.position.y+6.5,player.position.z+12);
- camera.position.lerp(desired,.09);
- camera.lookAt(player.position.x,1,player.position.z-8);
- renderer.render(scene,camera);
-}
-animate();
-addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
-</script>
-</body>
-</html>
+function start(){score=0;traffic=[];playerX=450;spawn=0;running=true;last=0;scoreEl.textContent='0';statusEl.textContent='गाड़ी चल रही है!';requestAnimationFrame(loop)}
+function move(d){if(running)playerX=Math.max(310,Math.min(590,playerX+d*35));draw()}
+document.getElementById('startBtn').addEventListener('click',start);
+document.getElementById('leftBtn').addEventListener('click',()=>move(-1));
+document.getElementById('rightBtn').addEventListener('click',()=>move(1));
+window.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1)});
+document.getElementById('contactForm').addEventListener('submit',e=>{e.preventDefault();document.getElementById('formMsg').textContent='धन्यवाद! यह डेमो फॉर्म है, इसलिए संदेश भेजा नहीं गया।';e.target.reset()});
+draw();
+</script></body></html>
